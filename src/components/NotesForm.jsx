@@ -24,36 +24,35 @@ const NotesForm = ({ editNote = null }) => {
     setNotesData({ title: "", description: "" });
     setToggel(false);
   };
-  return (
-    <div className='w-[40%] flex flex-col items-center bg-white p-8 rounded-xl shadow-lg'>
-      <h1 className='text-2xl font-bold mb-6 text-gray-800'>Add note</h1>
-      <form onSubmit={handleSubmit} className='flex flex-col w-full gap-5'>
-        <input
-          required
-          className='border-2 border-gray-200 rounded-lg outline-none p-4 focus:border-blue-500 transition-colors'
-          type='text'
-          placeholder='Enter title...'
-          onChange={(e) =>
-            setNotesData({ ...notesData, title: e.target.value })
-          }
-          value={notesData.title}
-        />
-        <input
-          required
-          className='border-2 border-gray-200 rounded-lg outline-none p-4 focus:border-blue-500 transition-colors min-h-[120px]'
-          type='text'
-          placeholder='Enter your note...'
-          onChange={(e) =>
-            setNotesData({ ...notesData, description: e.target.value })
-          }
-          value={notesData.description}
-        />
 
+  return (
+    <div className="w-full max-w-md bg-white rounded-lg shadow-xl p-8 relative">
+      <h2 className="text-2xl font-semibold text-gray-800 mb-6 border-b pb-2">
+        {editNote ? "Edit Note" : "Add Note"}
+      </h2>
+      <form onSubmit={handleSubmit} className="space-y-5">
         <input
-          className='bg-blue-500 rounded-lg text-white font-semibold py-4 px-6 hover:bg-blue-600 transition-colors cursor-pointer'
-          type='submit'
-          value={editNote ? "Update Note" : "Add Note"}
+          type="text"
+          required
+          placeholder="Title"
+          value={notesData.title}
+          onChange={(e) => setNotesData({ ...notesData, title: e.target.value })}
+          className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-700"
         />
+        <textarea
+          rows="4"
+          required
+          placeholder="Description"
+          value={notesData.description}
+          onChange={(e) => setNotesData({ ...notesData, description: e.target.value })}
+          className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-700 resize-none"
+        ></textarea>
+        <button
+          type="submit"
+          className="w-full py-2 bg-gray-600 text-white font-medium rounded-md hover:bg-gray-700 transition"
+        >
+          {editNote ? "Update Note" : "Add Note"}
+        </button>
       </form>
     </div>
   );

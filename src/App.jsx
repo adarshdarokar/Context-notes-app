@@ -4,51 +4,54 @@ import NotesCard from "./components/NotesCard";
 import { MyNotes } from "./context/MyContext";
 
 const App = () => {
-  let { note, toggel, setToggel } = useContext(MyNotes);
+  const { note, toggel, setToggel } = useContext(MyNotes);
   const [editingNote, setEditingNote] = useState(null);
 
- 
- const handleEditClick = (noteToEdit) => {
+  const handleEditClick = (noteToEdit) => {
     setEditingNote(noteToEdit);
     setToggel(true);
   };
+
   return (
-    <div className='min-h-screen relative w-full bg-gray-100'>
-      <div className='flex justify-between items-center p-6 bg-gray-200 shadow-md'>
-        <h1 className='text-3xl font-bold text-gray-800'>Notes app</h1>
+    <div className="min-h-screen bg-gray-100">
+      {/* Header */}
+      <header className="bg-white shadow-md px-6 py-4 flex justify-between items-center">
+        <h1 className="text-3xl font-semibold text-gray-800 tracking-wide">Notes</h1>
         <button
           onClick={() => {
             setEditingNote(null);
             setToggel(true);
           }}
-          className={`px-6 py-3 ${
+          className={`px-5 py-2 rounded-md bg-gray-800 text-white hover:bg-gray-700 transition ${
             toggel ? "hidden" : "block"
-          } cursor-pointer rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600 transition-colors`}
+          }`}
         >
           Add Note
         </button>
-      </div>
-      {toggel ? (
-        <div className='flex absolute top-0 left-0 justify-center items-center w-full h-full bg-opacity-50'>
+      </header>
+
+      {/* Modal */}
+      {toggel && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50 px-4">
           <NotesForm editNote={editingNote} />
-          <div
+          <button
             onClick={() => {
               setToggel(false);
               setEditingNote(null);
             }}
-            className='top-5 right-10 text-5xl cursor-pointer absolute text-white'
+            className="absolute top-5 right-8 text-3xl text-white hover:text-red-500 transition"
           >
-            X
-          </div>
+            ×
+          </button>
         </div>
-      ) : (
-        <></>
       )}
-      <div className='p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'>
+
+      {/* Notes Grid */}
+      <main className="p-6 grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {note.map((item) => (
-          <NotesCard val={item} handleEditClick={handleEditClick}  key={item.id} />
+          <NotesCard val={item} handleEditClick={handleEditClick} key={item.id} />
         ))}
-      </div>
+      </main>
     </div>
   );
 };
